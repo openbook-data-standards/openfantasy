@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openfantasy"
+version = "0.1.0"
+description = "Vendor-neutral fantasy sports platform: Yahoo/ESPN/Sleeper -> OpenBook Fantasy -> local DB, API and MCP."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = []
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn>=0.29"]
+mcp = ["mcp>=1.0"]
+dev = ["pytest>=8", "jsonschema>=4.18", "httpx>=0.27"]
+
+[project.scripts]
+openfantasy = "openfantasy.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["openfantasy*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
